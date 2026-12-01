@@ -1,0 +1,14 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique movie identifier,movies_metadata.csv,Original identifier,Primary key; no duplicates
+tmdbId,int64,TMDB movie identifier,movies_metadata.csv,Original identifier,Used to join credits and keywords
+title,str,Movie title,movies_metadata.csv,Original field,Identification only
+release_date,datetime64[us],Movie release date,movies_metadata.csv,Converted to datetime,Retained for documentation
+release_year,int64,Year the movie was released,movies_metadata.csv,Existing release year field,Selected model feature
+runtime,float64,Movie duration in minutes,movies_metadata.csv,Nonpositive values set to missing,Selected feature; missing values present
+budget,float64,Reported movie production budget,movies_metadata.csv,Nonpositive values set to missing,Selected feature; many budgets are missing
+primary_genre,string,Primary movie genre,movies_metadata.csv,Removed surrounding whitespace,Selected categorical feature
+original_language,str,Original movie language,movies_metadata.csv,Original field,Selected categorical feature
+user_rating_mean,float64,Average audience rating,ratings.csv,Mean rating grouped by movieId,Excluded from predictors to prevent leakage
+user_rating_count,float64,Number of audience ratings,ratings.csv,Count of ratings grouped by movieId,Used to determine target eligibility
+rating_target_eligible,bool,Whether a movie qualifies for modeling,Derived from ratings.csv,True when rating count is at least 20,"Used for eligibility, not prediction"
+high_user_rating,Int64,Whether a movie is highly rated,Derived from ratings.csv,"1 if mean rating is at least 3.75, otherwise 0 for eligible movies",Binary target; missing for ineligible movies
